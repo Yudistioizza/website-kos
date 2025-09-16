@@ -36,8 +36,8 @@ class TipeKamarManager extends BaseTableManager
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('nama', 'like', '%' . $this->search . '%')
-                      ->orWhere('deskripsi', 'like', '%' . $this->search . '%')
-                      ->orWhere('hargaSewa', 'like', '%' . $this->search . '%');
+                        ->orWhere('deskripsi', 'like', '%' . $this->search . '%')
+                        ->orWhere('hargaSewa', 'like', '%' . $this->search . '%');
                 });
             })
             ->orderBy($this->sortField, $this->sortDirection)
@@ -91,7 +91,7 @@ class TipeKamarManager extends BaseTableManager
     protected function update(): ?Model
     {
         $tipeKamar = TipeKamar::findOrFail($this->recordId);
-        
+
         $data = [
             'nama' => $this->nama,
             'deskripsi' => $this->deskripsi,
@@ -110,13 +110,13 @@ class TipeKamarManager extends BaseTableManager
         // Tidak bisa hapus tipe kamar yang masih memiliki kamar aktif
         return $record->kamars()->count() > 0;
     }
-    
+
     protected function getCannotDeleteMessage($record): string
     {
         if ($record->kamars()->count() > 0) {
             return 'Tipe kamar tidak dapat dihapus karena masih memiliki ' . $record->kamars()->count() . ' kamar aktif!';
         }
-        
+
         return parent::getCannotDeleteMessage($record);
     }
 

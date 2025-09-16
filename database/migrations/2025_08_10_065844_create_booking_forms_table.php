@@ -20,7 +20,7 @@ return new class extends Migration
 
             // Info Booking
             $table->string('tipe_kamar')->nullable();
-            $table->date('tanggal_masuk'); // perubahan dari tanggal_mulai
+            $table->date(column: 'tanggal_masuk'); // perubahan dari tanggal_mulai
             $table->string('status_booking')->default('pending'); // pending, approved, rejected
             $table->text('catatan')->nullable();
 

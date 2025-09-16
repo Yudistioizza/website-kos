@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,7 +12,7 @@ return new class extends Migration
     {
         Schema::create('penyewas', function (Blueprint $table) {
             $table->id();
-            
+
             // Data personal
             $table->string('nama_lengkap');
             $table->string('email')->nullable();
@@ -21,11 +20,13 @@ return new class extends Migration
             $table->string('jenis_kelamin')->nullable(); // Laki-laki / Perempuan
             $table->string('pekerjaan')->nullable();
             $table->string('alamat_ktp')->nullable();
-            $table->string('alamat_domisili')->nullable();
+
+            // Foto & dokumen
+            $table->string('foto_ktp')->nullable();
+            $table->string('dokumen_perjanjian')->nullable();
 
             // Info Sewa
             $table->string('tipe_kamar')->nullable();
-            $table->integer('jumlah_orang')->default(1);
             $table->date('tanggal_masuk');
             $table->string('status_sewa')->default('aktif'); // aktif, selesai, batal
             $table->text('catatan')->nullable();
